@@ -19,11 +19,8 @@ Denwen-iPhone/
 │   └── MainWindow.xib            # Root XIB
 ├── POC/                          # Proof-of-concept Xcode projects
 ├── binaries/                     # Archived IPA builds (2.0, 2.1, 3.0, 3.1)
-├── apns_dev/                     # APNS development certificates
-├── apns_exp_dev/                 # APNS experimental dev certificates
-├── apns_prod/                    # APNS production certificates
 ├── script/                       # Helper scripts (commit)
-├── *.p12                         # Signing keys (dev, distribution, APN)
+├── .gitignore                    # Ignores private keys and certificates
 └── README                        # Brief project description
 ```
 
@@ -190,5 +187,5 @@ This is a **manual reference counting (MRC)** codebase (pre-ARC). All classes us
 - Network calls go through `DWRequestsManager` - do not create ad-hoc network requests.
 - The UI is portrait-only (`UIInterfaceOrientationPortrait`).
 - The project targets pre-iOS 6 APIs (manual rotation handling, pre-Auto Layout).
-- Be careful with certificates and keys (`.p12` files, `apns_*/` directories) - do not modify or commit changes to these.
+- Never commit private keys, certificates, or `.p12`/`.pem` files. These are blocked by `.gitignore`.
 - The `DWConstants.m` file contains API keys and S3 credentials that differ between PRODUCTION and development builds.

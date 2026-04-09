@@ -1,0 +1,6 @@
+# Private keys and certificates
+*.p12
+*.pem
+apns_dev/
+apns_exp_dev/
+apns_prod/
